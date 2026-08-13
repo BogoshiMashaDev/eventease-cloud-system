@@ -1,0 +1,32 @@
+﻿@model EventEase.Models.Venue
+@{
+    ViewData["Title"] = "Venue Details";
+}
+
+<h1>Venue Details</h1>
+
+<div>
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <div class="mb-3">
+            <img src="@Model.ImageUrl" alt="@Model.VenueName" style="width:240px;height:150px;object-fit:cover;" />
+        </div>
+    }
+
+    <dl class="row">
+        <dt class="col-sm-3">Venue Name</dt>
+        <dd class="col-sm-9">@Model.VenueName</dd>
+
+        <dt class="col-sm-3">Location</dt>
+        <dd class="col-sm-9">@Model.Location</dd>
+
+        <dt class="col-sm-3">Capacity</dt>
+        <dd class="col-sm-9">@Model.Capacity</dd>
+
+        <dt class="col-sm-3">Image URL</dt>
+        <dd class="col-sm-9">@Model.ImageUrl</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.VenueID" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

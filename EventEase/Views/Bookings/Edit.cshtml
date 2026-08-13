@@ -1,0 +1,54 @@
+﻿@model EventEase.Models.Booking
+@{
+    ViewData["Title"] = "Edit Booking";
+}
+
+<h1>Edit Booking</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="BookingID" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="BookingNumber" class="form-label"></label>
+        <input asp-for="BookingNumber" class="form-control" />
+        <span asp-validation-for="BookingNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BookingDate" class="form-label"></label>
+        <input asp-for="BookingDate" class="form-control" type="datetime-local" />
+        <span asp-validation-for="BookingDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BookingStatus" class="form-label"></label>
+        <select asp-for="BookingStatus" class="form-control">
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+        <span asp-validation-for="BookingStatus" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VenueID" class="form-label"></label>
+        <select asp-for="VenueID" class="form-control" asp-items="ViewBag.VenueID"></select>
+        <span asp-validation-for="VenueID" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EventID" class="form-label"></label>
+        <select asp-for="EventID" class="form-control" asp-items="ViewBag.EventID"></select>
+        <span asp-validation-for="EventID" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
